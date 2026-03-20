@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello World</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.65);
+      --accent1: #7c3aed;
+      --accent2: #06b6d4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(900px 600px at 18% 12%, color-mix(in oklab, var(--accent1) 35%, transparent), transparent 65%),
+        radial-gradient(900px 600px at 82% 88%, color-mix(in oklab, var(--accent2) 30%, transparent), transparent 65%),
+        linear-gradient(180deg, #070a11 0%, var(--bg) 45%, #070a11 100%);
+      color: var(--text);
+    }
+
+    .card {
+      width: min(900px, 100%);
+      padding: clamp(22px, 4vw, 44px);
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(120deg, rgba(124,58,237,0.0), rgba(124,58,237,0.35), rgba(6,182,212,0.30), rgba(6,182,212,0.0));
+      filter: blur(22px);
+      opacity: 0.75;
+      z-index: 0;
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 6vw, 72px);
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.85) 25%, rgba(6,182,212,0.95) 60%, rgba(124,58,237,0.95) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      margin: 16px 0 0;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .pill-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.18);
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent2), var(--accent1));
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.52);
+    }
+
+    a { color: rgba(255,255,255,0.85); }
+    a:hover { color: white; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Hello World">
+    <div class="content">
+      <h1>Hello World</h1>
+      <p>
+        A tiny, single-file page with a clean dark theme and subtle neon gradients.
+        No build step. No dependencies.
+      </p>
+      <div class="pill-row" aria-label="Tech">
+        <span class="pill"><span class="dot"></span> HTML</span>
+        <span class="pill"><span class="dot"></span> CSS</span>
+        <span class="pill"><span class="dot"></span> Dark UI</span>
+      </div>
+      <footer>
+        Tip: open <code>index.html</code> in your browser.
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
